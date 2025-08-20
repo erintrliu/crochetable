@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceCall - Internet Voice Calling</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="fas fa-phone-alt"></i> VoiceCall</h1>
+            <p>Make voice calls over the internet</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Call Setup Section -->
+            <div class="call-setup" id="callSetup">
+                <div class="setup-card">
+                    <h2>Start a Call</h2>
+                    <div class="input-group">
+                        <label for="roomId">Room ID:</label>
+                        <input type="text" id="roomId" placeholder="Enter room ID or create new one">
+                        <button id="createRoom" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Create Room
+                        </button>
+                    </div>
+                    <div class="input-group">
+                        <button id="joinRoom" class="btn btn-success">
+                            <i class="fas fa-sign-in-alt"></i> Join Room
+                        </button>
+                    </div>
+                </div>
+
+                <div class="setup-card">
+                    <h2>Quick Actions</h2>
+                    <div class="quick-actions">
+                        <button id="randomCall" class="btn btn-secondary">
+                            <i class="fas fa-random"></i> Random Call
+                        </button>
+                        <button id="testCall" class="btn btn-info">
+                            <i class="fas fa-headphones"></i> Test Call
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Call Section -->
+            <div class="active-call" id="activeCall" style="display: none;">
+                <div class="call-info">
+                    <h2 id="callStatus">Connecting...</h2>
+                    <p id="roomInfo">Room: <span id="currentRoom"></span></p>
+                    <div class="call-timer" id="callTimer">00:00</div>
+                </div>
+
+                <div class="call-controls">
+                    <button id="muteBtn" class="control-btn">
+                        <i class="fas fa-microphone"></i>
+                        <span>Mute</span>
+                    </button>
+                    <button id="hangupBtn" class="control-btn hangup">
+                        <i class="fas fa-phone-slash"></i>
+                        <span>Hang Up</span>
+                    </button>
+                    <button id="speakerBtn" class="control-btn">
+                        <i class="fas fa-volume-up"></i>
+                        <span>Speaker</span>
+                    </button>
+                </div>
+
+                <div class="call-participants">
+                    <div class="participant local">
+                        <div class="avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span>You</span>
+                        <div class="status-indicator" id="localStatus"></div>
+                    </div>
+                    <div class="participant remote" id="remoteParticipant" style="display: none;">
+                        <div class="avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <span>Remote User</span>
+                        <div class="status-indicator" id="remoteStatus"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Incoming Call Section -->
+            <div class="incoming-call" id="incomingCall" style="display: none;">
+                <div class="incoming-card">
+                    <h2>Incoming Call</h2>
+                    <p>Room: <span id="incomingRoom"></span></p>
+                    <div class="incoming-controls">
+                        <button id="answerCall" class="btn btn-success">
+                            <i class="fas fa-phone"></i> Answer
+                        </button>
+                        <button id="declineCall" class="btn btn-danger">
+                            <i class="fas fa-phone-slash"></i> Decline
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 VoiceCall. Built with WebRTC technology.</p>
+        </footer>
+    </div>
+
+    <!-- Audio elements for local and remote audio -->
+    <audio id="localAudio" autoplay muted></audio>
+    <audio id="remoteAudio" autoplay></audio>
+
+    <!-- Socket.IO client library -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
